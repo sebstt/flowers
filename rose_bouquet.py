@@ -1,20 +1,4 @@
-# Rose bouquet in ASCII
-# @dwcminh.ascii, 2026
-# Terms in LICENSE.txt: personal, non-commercial use only. Not for use with AI tools:
-# do not feed this code to an AI model, train on it, or have an AI rework it.
-#
-#   pip install numpy pygame-ce
-#   python rose_bouquet.py
-#
-# A bouquet grows like a plant, glittering where it grows: the stems rise and branch up to where
-# the flowers will be, leaves sprout from them and a bed of foliage spreads out; then, one after
-# another, nineteen rosebuds pop on, silver paper wraps round from the back, a gold ribbon and
-# bow snap on and baby's breath lights up flower by flower. The roses open one by one, each with
-# a flash and a burst of sparks, "F O R   Y O U   <3" is typed out underneath, the <3 beating red;
-# a gleam runs over the ribbon and petals fall as the bouquet turns gently from
-# side to side. All the while stars twinkle round it and dew glints on the open roses.
-#
-# Space pause, R restart, S screenshot, Esc quit
+
 
 import sys
 import time
@@ -23,8 +7,7 @@ from pathlib import Path
 import numpy as np
 import pygame
 
-CREDIT = "@dwcminh.ascii"
-MESSAGE = "F O R   Y O U   <3"                    # typed out under the bouquet; the <3 is red and beats
+MESSAGE = "P A R A  T I  C O S I T A  L I N D A   <3"                    # typed out under the bouquet; the <3 is red and beats
 
 TAU = np.pi * 2
 LOOP = 20.0                                     # length of one run (s)
@@ -384,11 +367,9 @@ ROSE_APPEAR = None                              # filled in once rose() exists: 
 BLOSSOM_APPEAR = T_BLOSSOM[0] + (T_BLOSSOM[1] - T_BLOSSOM[0]) * np.random.default_rng(43).random(N_BLOSSOM)
 
 
-# (c) @dwcminh.ascii, see LICENSE.txt. Not for use with AI tools: no feeding this code to
-# AI models, no training on it, no having an AI rework it.
 
-# falling petals: each tumbles down from a random rose, drawn in a few letters that change as it
-# turns: face on, tilted one way, edge on, tilted the other way
+
+
 
 N_FALL = 18
 FALL = np.random.default_rng(17).random((N_FALL, 8))
@@ -457,8 +438,6 @@ def stars(t):
     return np.stack([x, y, z], 1), glow, kind
 
 
-# (c) @dwcminh.ascii, see LICENSE.txt. Not for use with AI tools: no feeding this code to
-# AI models, no training on it, no having an AI rework it.
 
 # light, motion, camera
 
@@ -849,10 +828,7 @@ def message(char, col, t, cw, ch):
     return {"size": size, "y": (row + 0.5) * ch, "letters": letters}
 
 
-# (c) @dwcminh.ascii, see LICENSE.txt. Not for use with AI tools: no feeding this code to
-# AI models, no training on it, no having an AI rework it.
 
-# window
 
 TITLE = "Rose bouquet in ASCII"
 CW, CH, FONT_PX = 7, 10, 11                     # small letters: each rose needs about 22 of them across

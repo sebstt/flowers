@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Para ti ♥</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="stage">
+    <canvas id="scene" aria-label="Animación floral luminosa"></canvas>
+
+    <header class="top-bar">
+      <span id="recipient-badge" class="badge" hidden></span>
+      <span id="timer-badge" class="timer" aria-hidden="true">00.0s</span>
+    </header>
+
+    <section class="message-wrap" aria-live="polite">
+      <p id="card-message" class="card-message"></p>
+      <p id="card-sub" class="card-sub"></p>
+    </section>
+
+    <nav class="controls" aria-label="Controles de la tarjeta">
+      <button id="btn-toggle" type="button" class="ctrl-btn">Pausar</button>
+      <button id="btn-replay" type="button" class="ctrl-btn">Reiniciar</button>
+      <button id="btn-save" type="button" class="ctrl-btn">Guardar PNG</button>
+      <button id="btn-custom" type="button" class="ctrl-btn ctrl-accent">Personalizar</button>
+    </nav>
+  </main>
+
+  <dialog id="custom-dialog" class="dialog">
+    <form id="custom-form" method="dialog" class="dialog-card">
+      <h2>Personalizar tarjeta</h2>
+      <label class="field">
+        <span>Para (opcional)</span>
+        <input id="input-to" type="text" maxlength="32" placeholder="Ej. Sofía" />
+      </label>
+      <label class="field">
+        <span>Mensaje principal</span>
+        <input id="input-msg" type="text" maxlength="40" placeholder="PARA TI ♥" />
+      </label>
+      <label class="field">
+        <span>Dedicatoria breve (opcional)</span>
+        <input id="input-sub" type="text" maxlength="80" placeholder="Que tengas un día tan bonito como estas flores." />
+      </label>
+      <div class="dialog-actions">
+        <button id="btn-copy-link" type="button" class="ctrl-btn">Copiar enlace</button>
+        <div class="spacer"></div>
+        <button id="btn-cancel" type="button" class="ctrl-btn">Cerrar</button>
+        <button type="submit" class="ctrl-btn ctrl-accent">Aplicar</button>
+      </div>
+      <p id="copy-feedback" class="copy-feedback" aria-live="polite"></p>
+    </form>
+  </dialog>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
+

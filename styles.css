@@ -1,0 +1,241 @@
+:root {
+  --bg: #07060c;
+  --bg-glow: #180c1c;
+  --text: #f7eef5;
+  --muted: #a695ab;
+  --rose: #ff477e;
+  --rose-soft: #ff9ebb;
+  --panel: rgba(20, 14, 28, 0.78);
+  --border: rgba(255, 165, 200, 0.22);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 42%, var(--bg-glow) 0%, var(--bg) 68%);
+  color: var(--text);
+  font-family: ui-monospace, "Cascadia Mono", "Consolas", "Courier New", monospace;
+}
+
+.stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  user-select: none;
+}
+
+#scene {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+
+.top-bar {
+  position: absolute;
+  top: 16px;
+  left: 20px;
+  right: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  pointer-events: none;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+}
+
+.badge {
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  color: var(--rose-soft);
+  backdrop-filter: blur(8px);
+}
+
+.timer {
+  margin-left: auto;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.message-wrap {
+  position: absolute;
+  left: 50%;
+  bottom: 72px;
+  transform: translateX(-50%);
+  width: min(92vw, 680px);
+  text-align: center;
+  pointer-events: none;
+}
+
+.card-message {
+  margin: 0;
+  min-height: 1.4em;
+  font-size: clamp(18px, 3vw, 28px);
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  color: #ffd3e4;
+  text-shadow: 0 0 12px rgba(255, 71, 126, 0.7), 0 0 28px rgba(255, 130, 178, 0.35);
+}
+
+.card-message .heart {
+  color: #ff2e63;
+  display: inline-block;
+  animation: pulse 1.15s ease-in-out infinite;
+}
+
+.card-sub {
+  margin: 8px 0 0;
+  min-height: 1.2em;
+  font-size: clamp(12px, 1.8vw, 14px);
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+
+.card-sub.visible {
+  opacity: 1;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+    text-shadow: 0 0 10px rgba(255, 46, 99, 0.8);
+  }
+  25% {
+    transform: scale(1.18);
+    text-shadow: 0 0 20px rgba(255, 46, 99, 1);
+  }
+  45% {
+    transform: scale(1.04);
+  }
+  60% {
+    transform: scale(1.12);
+  }
+}
+
+.controls {
+  position: absolute;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  width: max-content;
+  max-width: 94vw;
+}
+
+.ctrl-btn {
+  appearance: none;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 12px;
+  padding: 8px 13px;
+  border-radius: 999px;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  transition: transform 0.15s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.ctrl-btn:hover {
+  transform: translateY(-1px);
+  border-color: rgba(255, 158, 187, 0.55);
+}
+
+.ctrl-btn:active {
+  transform: translateY(0);
+}
+
+.ctrl-accent {
+  border-color: rgba(255, 71, 126, 0.55);
+  background: rgba(255, 71, 126, 0.18);
+  color: #ffd7e5;
+}
+
+.dialog {
+  border: none;
+  padding: 0;
+  background: transparent;
+  color: var(--text);
+  max-width: 92vw;
+}
+
+.dialog::backdrop {
+  background: rgba(4, 3, 8, 0.72);
+  backdrop-filter: blur(4px);
+}
+
+.dialog-card {
+  width: min(420px, 92vw);
+  padding: 20px;
+  border-radius: 16px;
+  background: #140e1c;
+  border: 1px solid var(--border);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.6);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.dialog-card h2 {
+  margin: 0;
+  font-size: 16px;
+  color: var(--rose-soft);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.field input {
+  width: 100%;
+  padding: 9px 11px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 13px;
+}
+
+.field input:focus {
+  outline: none;
+  border-color: var(--rose);
+}
+
+.dialog-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+
+.spacer {
+  flex: 1;
+}
+
+.copy-feedback {
+  margin: 0;
+  min-height: 1.2em;
+  font-size: 12px;
+  color: var(--rose-soft);
+}
+
